@@ -1,85 +1,71 @@
 <!DOCTYPE html>
 <html lang="eng">
 <head>
-    <title>Visit New York</title>
+    <title>NT Assignment 2 Tsimafei Kazlou</title>
     <link rel="stylesheet" href="css/style.css">
     <link rel="icon" type="image/jpg" href="img/FAVICON.jpg">
 </head>
 <body>
     <header>
-        <h1> Discover the wonders of New York 🏢</h1>
-        <p>The tallest skyscrapers, the biggest museums, the cheesiest pizza. New York City takes everything to the max.</p>
+        <h1> Data Link Layer Report</h1>
+        <p>The data link layer, or Layer 2, is the second layer of the OSI model that handles data transfer between devices on the same local network segment.</p>
     </header>
 
     <main>
-        <section id="description">
-            <h2>About New York 📸</h2>
+        <section id="TheoreticalPart">
+            <h2>Theoretical part:</h2>
+            <h3>1.1 Ethernet Standards for Physical Layer, Ethernet Limits, Ethernet Frame:</h3>
+            <p>Ethernet is a family of networking technologies used for LANs. The physical layer standards include 10BASE-T, 100BASE-TX, 1000BASE-T, etc. Ethernet limits include maximum cable length and transmission speed. The Ethernet frame contains a header (destination and source MAC addresses, type/length), payload, and CRC for error checking.</p>
+            <h3>1.2 MAC Address, Broadcasting</h3>
+            <p>A MAC (Media Access Control) address is a unique identifier assigned to a network interface controller (NIC) for use as a network address in communications within a network segment. Broadcasting sends a packet to all devices in a LAN using the special MAC address <code>FF:FF:FF:FF:FF:FF</code>.</p>
+            <h3>1.3 Difference Between Hub, Switch, and Router</h3>
+            <ul>
+                <li><strong>Hub:</strong> Broadcasts incoming data to all ports, simple and slow.</li>
+                <li><strong>Switch:</strong> Forwards data only to the destination MAC address, faster and more efficient.</li>
+                <li><strong>Router:</strong> Connects different networks and routes packets between them, works with IP addresses.</li>
+            </ul>
+            <h3>1.4 CSMA/CD, Collision, Half and Full Duplex</h3>
+            <p>CSMA/CD (Carrier Sense Multiple Access / Collision Detection) is used in Ethernet to detect collisions and retransmit. A collision occurs when two devices transmit simultaneously. Half-duplex allows sending or receiving at a time, while full-duplex allows simultaneous transmission and reception.</p>
+            <h3>1.5 ARP Request, Detecting Doubled IP Address</h3>
+            <p>ARP (Address Resolution Protocol) maps an IP address to MAC address. To detect a duplicated IP, the device sends ARP requests and checks if another device responds with the same IP.</p>
+            <h3>1.6 BOOTP, DHCP</h3>
             <p>
-            New York City is the largest city in the United States and one of the most iconic places in the world. From Times Square and Central Park to the Statue of Liberty and Broadway, NYC offers endless opportunities for adventure, art, and culture.
+                <strong>BOOTP (Bootstrap Protocol)</strong> is a network management protocol used in IP networks for automatically configuring devices when they connect to the network. BOOTP allows a client to obtain an IP address, the server address, a boot file, and other network parameters. The protocol works using a client-server architecture and is typically used for initial device booting (for example, network terminals or diskless workstations). BOOTP was the predecessor of DHCP and provides static address assignment.
             </p>
-            <img src="img\NEWYRK1.jpg" class="image-vid">
             <p>
-                New York City consists of five boroughs: Manhattan, Brooklyn, Queens, The Bronx, and Staten Island. Each one has its own unique atmosphere, culture, and attractions. The city is known for its skyscrapers, diverse cuisine, and vibrant energy that attracts millions of visitors each year.
+                <strong>DHCP (Dynamic Host Configuration Protocol)</strong> is a network management protocol used in IP networks for automatically assigning IP addresses and other communication parameters to devices connected to the network using a client-server architecture. In comparison with BOOTP, DHCP adds dynamic allocation and lease management(the client is granted an IP address for a specific duration, after which it must renew the lease or request a new IP address) of IP addresses.
             </p>
-            <img src="img\NEWYRK2.jpg" class="image-vid">
+            <h3>1.7 VLANs</h3>
+            <p>VLAN (Virtual Local Area Network) is a networking technology that allows the creation of multiple virtual networks within a single physical local area network. They are isolated from each other, and without a router, communication between them is not possible.
+</p>
         </section>
 
-        <section id="vid">
-            <h2>New York's beauty in one video 🎥</h2>
-            <p>Here's a short video showing the beauty of New York, its main attractions and breathtaking infrastructure:</p>
-            <iframe height="560" src="https://www.youtube.com/embed/qUQqRJ6ejC4" title="New York Travel Video Cinematic" class="image-vid" allowfullscreen></iframe>
+        <section id="PracticalPart">
+            <h2>Practical Part:</h2>
+            <h3>2.1. Find your MAC address using ipconfig, MAC address of your default gateway using Wireshark</h3>
+            <p>- To find my MAC address I opened the command prompt and typed: <code>ipconfig/all</code>. In the field "Physical Address" of my active network adapter "Ethernet" I had <code>58-11-22-7E-59-75</code> which is my MAC address.</p>
+            <p>- To find MAC address of my default gateway I used Wireshark:</p>
+            <ul>
+                <li>I opened the command prompt and typed: <code>ipconfig</code> and found default IP gateway <code>10.11.1.1</code>.</li>
+                <li>Then I started capturing packets in <strong>Wireshark</strong> Ping your default gateway.</li>
+                <li>Then I pinged my default gateway in cmd using <code>ping 10.11.1.1</code> command.</li>
+                <li>In Wireshark I captured the ICMP packets and looked at the ethernet layer for the echo request destination MAC <code>70-a7-41-ad-88-00</code>.</li>
+            </ul>
+            <img src="img\pict1.png" class="image-vid" alt="pict1">
+            <img src="img\pict2.png" class="image-vid" alt="pict2">
+            <h3>2.2. Find the producer of your network adapter</h3>
+            <p>To find the network adapter's producer I looked up the first six digits of the MAC address, known as the Organizationally Unique Identifier (OUI). Using my OUI <code>70-a7-41</code> on an online OUI lookup tool from wireshark <code>https://www.wireshark.org/tools/oui-lookup.html</code> I found out that the producer of my network adapter is <strong>Ubiquiti Inc</strong>.</p>
+            <h3>2.3. Flush ARP cache</h3>
+            <p>To flush the ARP cache I used the following command in the cmd: <code>netsh interface ip delete arpcache</code> and then checked whether the cache was deleted by executing command <code>arp -a</code>(ARP configuration command).<br>This command removes all entries from the ARP cache. New ARP requests will be sent when needed.</p>
+            <h3>2.4. Set the same IP address on two different hosts in the lab and detect it using arp request</h3>
+            <p></p>
+            <h3></h3>
+            <p></p>
+            <h3></h3>
+            <p></p>
+            <h3></h3>
+            <p></p>
         </section>
-
-        <section id="costs">
-            <h3>Estimated Trip Costs 💸</h3>
-            <table>
-                <thead>
-                    <tr>
-                        <th>Item</th>
-                        <th>Cost (USD)</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr><td>Flight (round trip from Warsaw to NYC)</td><td>$1100</td></tr>
-                    <tr><td>Hotel (4 nights in Manhattan)</td><td>$550</td></tr>
-                    <tr><td>Street Food and Drinks</td><td>$150</td></tr>
-                    <tr><td>Attractions and Transport(Metrocard)</td><td>$150</td></tr>
-                    <tr><th>Total</th><th>$1950</th></tr>
-                </tbody>
-            </table>
-        </section>
-
-        <section id="tips">
-           <h4>Travel Tips 🛫</h4>
-
-           <details>
-           <summary>Leave Your Car at Home 🚗</summary>
-           <p>You've probably read that New York traffic is among the worst in the nation—totally true! But even if you don't mind endless traffic jams, aggressive drivers, and confusing one-way streets, you should still plan to leave your car at home. For one thing, parking is expensive and difficult to find.</p>
-           </details>
-
-           <details>
-           <summary>Move Beyond Manhattan 🏬</summary>
-           <p>There's more to NYC than its most famous borough—and you'll enjoy your visit (and save a little money) if you venture outside the Manhattan bubble. Cross into Brooklyn and enjoy a picnic at the Brooklyn Bridge Park or an outing to the Brooklyn Botanic Gardens. Visit Rockaway Beach or City Island for a taste of Cape Cod in the Bronx.</p>
-           </details>
-
-           <details>
-           <summary>Try the Street Food 🍔</summary>
-           <p>New York is a well-known culinary destination, and the city is home to some of the most famous restaurants in the world. But you'd be doing yourself a disservice if you skipped the city's amazing street food. Of course, you'll find plenty of pizza, hotdog, and breakfast bagel cart vendors, but try the more international street fare—shawarma and falafel, pupusas, lumpia, and tamales.</p>
-           </details>
-
-           <details>
-           <summary>Explore NYC Subway 🚆</summary>
-           <p>New Yorkers call the subway system “trains,” never the “metro,” the “underground,” or the “tube.” The New York City trains operate in Manhattan, Queens, Brooklyn, and the Bronx, and there are commuter trains to other destinations such as New Jersey and Long Island. Metrocards are essential, and you should have yours ready before you hit the turnstile.</p>
-           </details>
-
-           <details>
-           <summary>Don't Walk Like a Tourist 🚶🏻‍♂️‍➡️</summary>
-           <p>New York is a city of walkers, and since it's a standard mode of getting around for locals, it helps if you follow the understood rules. For example, if you're wandering along admiring the sights, stay right and leave the left side for fast-walking locals. Don't walk in large groups; separate so you don't take up the entire sidewalk. Keep bags and belongings close to your body. And whatever you do, don't text and walk!</p>
-           </details>
-        </section>
-
-    </main>
-
     <footer>
         <p>Created by Tsimafei Kazlou 253846 | © 2025 </p>
     </footer>

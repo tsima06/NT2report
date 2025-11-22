@@ -15,17 +15,27 @@ header {
     text-align: center;
     padding: 1em 1em;
 }
-
+code {
+    background: #d3e4fd;
+    padding: 2px 5px;
+    border-radius: 6px; 
+}
 h1 {
+    font-size: 50px;
+}
+h2{
     font-size: 40px;
 }
-
-h2, h3, h4 {
-    font-size: 30px;
+h3{
+    font-size: 25px;
+}
+p, ul{
+    font-size: 18px;
 }
 
+
 main {
-    max-width: 1000px;
+    max-width: 1400px;
     margin: 25px auto;
     padding: 10px;
     background-color: #fff;

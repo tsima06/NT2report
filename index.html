@@ -15,17 +15,58 @@
         <section id="TheoreticalPart">
             <h2>Theoretical part:</h2>
             <h3>1.1 Ethernet Standards for Physical Layer, Ethernet Limits, Ethernet Frame:</h3>
-            <p>Ethernet is a family of networking technologies used for LANs. The physical layer standards include 10BASE-T, 100BASE-TX, 1000BASE-T, etc. Ethernet limits include maximum cable length and transmission speed. The Ethernet frame contains a header (destination and source MAC addresses, type/length), payload, and CRC for error checking.</p>
+            <p>Ethernet is a family of networking technologies used for LANs. The physical layer standards include 10BASE-T, 100BASE-TX, 1000BASE-T, etc. Ethernet limits include maximum cable length and transmission speed.</p>
+            <table class="table-bordered">
+                <thead>
+                    <tr>
+                    <th>Category</th>
+                    <th>IEEE Documentation</th>
+                    <th>Standard</th>
+                    <th>Medium</th>
+                    <th>Speed</th>
+                    <th>Distance</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td rowspan="3">Ethernet</td><td>802.3a</td><td>10 Base2</td><td>Coaxial</td><td>10 Mbps</td><td>200 meters</td></tr>
+                    <tr><td>802.3</td><td>10 Base5</td><td>Coaxial</td><td>10 Mbps</td><td>500 meters</td></tr>
+                    <tr><td>802.3i</td><td>10 BaseT</td><td>UTP</td><td>10 Mbps</td><td>100 meters</td></tr>
+                    <tr><td rowspan="3">Fast Ethernet</td><td rowspan="3">802.3u</td><td>100 BaseTx</td><td>UTP</td><td>100 Mbps</td><td>100 meters</td></tr>
+                    <tr><td>100 BaseFx</td><td>MMF</td><td>100 Mbps</td><td>2 km</td></tr>
+                    <tr><td>100 BaseFx</td><td>SMF</td><td>100 Mbps</td><td>20 km</td></tr>
+                    <tr><td rowspan="5">Gigabit Ethernet</td><td rowspan="5">802.3z</td><td>1000 Base T</td><td>UTP</td><td>1 Gbps</td><td>100 meters</td></tr>
+                    <tr><td>1000 Base SX</td><td>MMF</td><td>1 Gbps</td><td>275 meters</td></tr>
+                    <tr><td>1000 Base LX</td><td>MMF</td><td>1 Gbps</td><td>512 meters</td></tr>
+                    <tr><td>1000 Base LX</td><td>SMF</td><td>1 Gbps</td><td>20 km</td></tr>
+                    <tr><td>1000 Base SH</td><td>SMF</td><td>1 Gbps</td><td>80 km</td></tr>
+                    <tr><td rowspan="2">10 Gig Ethernet</td><td rowspan="2">IEEE 802.3ae</td><td>10GBase-ER</td><td>SMF</td><td>10 Gbps</td><td>10 km</td></tr>
+                    <tr><td>10GBase-LR</td><td>SMF</td><td>10 Gbps</td><td>40 km</td></tr>
+                </tbody>
+                </table>
+            <p>An Ethernet frame is a packet used in Ethernet networks, containing the MAC addresses of source and destination, data, and error-checking components.</p>
+            <img src="img\EF.png" class="image-vid" alt="EF">
+            <ul>
+            <li><strong>Preamble:</strong> 7-byte start marker for synchronization.</li>
+                <li><strong>SFD:</strong> 1-byte Start of Frame Delimiter indicating the frame's beginning.</li>
+                <li><strong>Destination Address:</strong> 6-byte MAC address of the destination.</li>
+                <li><strong>Source Address:</strong> 6-byte MAC address of the source.</li>
+                <li><strong>Length:</strong> 2-byte field indicating frame size.</li>
+                <li><strong>Data:</strong> Data payload.</li>
+                <li><strong>CRC (Cyclic Redundancy Check):</strong> 4-byte field consisting of a 32-bit hash code data generated over the 4 previous fields. Used to check if the data was corrupted during transmission.</li>
+            </ul>
             <h3>1.2 MAC Address, Broadcasting</h3>
-            <p>A MAC (Media Access Control) address is a unique identifier assigned to a network interface controller (NIC) for use as a network address in communications within a network segment. Broadcasting sends a packet to all devices in a LAN using the special MAC address <code>FF:FF:FF:FF:FF:FF</code>.</p>
+            <ul>
+                <li>A MAC (Media Access Control) address is a unique 48-bit identifier for network devices, operating at Layer 2 of the OSI model. It ensures device-specific communication within LANs.</li>
+                <li>Broadcasting is a method for sending packets to all devices on a network simultaneously, used primarily in LANs for communication within the same broadcast domain.</li>
+            </ul>
             <h3>1.3 Difference Between Hub, Switch, and Router</h3>
             <ul>
-                <li><strong>Hub:</strong> Broadcasts incoming data to all ports, simple and slow.</li>
-                <li><strong>Switch:</strong> Forwards data only to the destination MAC address, faster and more efficient.</li>
-                <li><strong>Router:</strong> Connects different networks and routes packets between them, works with IP addresses.</li>
+                <li><strong>Hub:</strong> A basic device operating at the physical layer (Layer 1) to connect devices within a network, forwarding bits without filtering, simple and slow.</li>
+                <li><strong>Switch:</strong> Operates at layer 2 and forwards data only to the destination MAC address, faster and more efficient.</li>
+                <li><strong>Router:</strong> Works at Layer 3, routing packets between different networks using IP addresses.</li>
             </ul>
             <h3>1.4 CSMA/CD, Collision, Half and Full Duplex</h3>
-            <p>CSMA/CD (Carrier Sense Multiple Access / Collision Detection) is used in Ethernet to detect collisions and retransmit. A collision occurs when two devices transmit simultaneously. Half-duplex allows sending or receiving at a time, while full-duplex allows simultaneous transmission and reception.</p>
+            <p>CSMA/CD (Carrier Sense Multiple Access / Collision Detection) is a protocol used in Ethernet to detect collisions and retransmit. A collision occurs when two devices transmit simultaneously. <br><strong>Half-Duplex:</strong> Communication in both directions, one at a time. <strong>Full-Duplex:</strong> Allows simultaneous two-way communication.</p>
             <h3>1.5 ARP Request, Detecting Doubled IP Address</h3>
             <p>ARP (Address Resolution Protocol) maps an IP address to MAC address. To detect a duplicated IP, the device sends ARP requests and checks if another device responds with the same IP.</p>
             <h3>1.6 BOOTP, DHCP</h3>
@@ -36,7 +77,7 @@
                 <strong>DHCP (Dynamic Host Configuration Protocol)</strong> is a network management protocol used in IP networks for automatically assigning IP addresses and other communication parameters to devices connected to the network using a client-server architecture. In comparison with BOOTP, DHCP adds dynamic allocation and lease management(the client is granted an IP address for a specific duration, after which it must renew the lease or request a new IP address) of IP addresses.
             </p>
             <h3>1.7 VLANs</h3>
-            <p>VLAN (Virtual Local Area Network) is a networking technology that allows the creation of multiple virtual networks within a single physical local area network. They are isolated from each other, and without a router, communication between them is not possible.
+            <p>VLAN (Virtual Local Area Network) is a networking technology that allows the creation of multiple virtual networks for better management, security, and efficiency within a single physical Local Area Network (LAN).
 </p>
         </section>
 
@@ -47,8 +88,7 @@
             <p>- To find MAC address of my default gateway I used Wireshark:</p>
             <ul>
                 <li>I opened the command prompt and typed: <code>ipconfig</code> and found default IP gateway <code>10.11.1.1</code>.</li>
-                <li>Then I started capturing packets in <strong>Wireshark</strong> Ping your default gateway.</li>
-                <li>Then I pinged my default gateway in cmd using <code>ping 10.11.1.1</code> command.</li>
+                <li>Then I started capturing packets in <strong>Wireshark</strong> and pinged my default gateway in cmd using <code>ping 10.11.1.1</code> command.</li>
                 <li>In Wireshark I captured the ICMP packets and looked at the ethernet layer for the echo request destination MAC <code>70-a7-41-ad-88-00</code>.</li>
             </ul>
             <img src="img\pict1.png" class="image-vid" alt="pict1">
@@ -58,13 +98,13 @@
             <h3>2.3. Flush ARP cache</h3>
             <p>To flush the ARP cache I used the following command in the cmd: <code>netsh interface ip delete arpcache</code> and then checked whether the cache was deleted by executing command <code>arp -a</code>(ARP configuration command).<br>This command removes all entries from the ARP cache. New ARP requests will be sent when needed.</p>
             <h3>2.4. Set the same IP address on two different hosts in the lab and detect it using arp request</h3>
-            <p></p>
-            <h3></h3>
-            <p></p>
-            <h3></h3>
-            <p></p>
-            <h3></h3>
-            <p></p>
+            <p>I have assigned the same static IP on two machines, then cleared ARP cache and pinged that IP from a 2nd device. In Wireshark (filter <code>arp</code>) there was two different MACs answering for the same IP, that means that IP conflict detected.</p>
+            <h3>2.5. Using Wireshark save the packets required to obtain IP address through DHCP</h3>
+            <p>To capture the DHCP exchange, I filtered the traffic in Wireshark to display only DHCP or BOOTP frames. After running the commands to release and renew my IP address (<code>ipconfig /release</code> , <code>ipconfig /renew</code>), the client initiated the DHCP process, and I recorded the packets as they appeared.</p>
+            <h3>2.6. Release and renew IP address using ipconfig</h3>
+            <p>Using the standard Windows commands, I released my current network configuration and then renewed it (<code>ipconfig /release</code> , <code>ipconfig /renew</code>). This forced the machine to discard its existing lease and request a fresh one from the DHCP server, which assigned a new IPv4 address according to the network's configuration.</p>
+            <h3>2.7. Change MAC address of a computer in the lab to the same as the MAC address of the other computer in the lab and verify IP address obtained.</h3>
+            <p>To examine how DHCP responds to MAC address changes, I opened Device Manager and in the advaced properties of a network adapter (Network Address or Locally Administered Address) changed the MAC address. After applying the change and renewing the IP configuration I checked the new IP address with <code>ipconfig /all</code>.</p>
         </section>
     <footer>
         <p>Created by Tsimafei Kazlou 253846 | © 2025 </p>
